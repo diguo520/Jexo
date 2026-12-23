@@ -1,0 +1,164 @@
+/* One set of tokens: light-dark() follows the page's color-scheme, which the
+   system sets and the footer's theme switch can override (data-theme). */
+:root {
+  color-scheme: light dark;
+  --page: 1288px;
+  --ink: light-dark(#21173f, #f3edfb);
+  --ink-2: light-dark(#554a72, #b9aed0);
+  --ink-3: light-dark(#6d6288, #9a8fb5);
+  --line: light-dark(#d3c8dd, #332a55);
+  --ground: light-dark(#eee9f2, #15102b);
+  --surface: light-dark(#ffffff, #2a2149);
+  --deep: light-dark(#21173f, #0d0920);
+  --display: var(--font-display), var(--font);
+  --font: var(--font-text), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+.page { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: 24px; }
+a { color: inherit; }
+img { display: block; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 20px/1 var(--display);
+  text-decoration: none;
+}
+.nav nav { display: flex; gap: 22px; margin-left: auto; }
+.nav nav a { font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav-gh { display: inline-flex; align-items: center; gap: 6px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 560;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover { background: light-dark(#37285f, #ffffff); }
+.btn:active { transform: scale(0.98); }
+.logo { flex: none; }
+.stars { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.stars::before { content: '★ '; }
+.btn--small { gap: 7px; height: 34px; padding: 0 14px; border-radius: 10px; font-size: 14px; }
+.btn--ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn--ghost:hover { background: light-dark(#f7f3fa, #362b5b); }
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  margin: 0 1px;
+  padding: 0 0.35em;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line);
+  font: 500 0.82em/1 var(--font);
+  vertical-align: 0.08em;
+}
+
+.lede { font-size: 18px; }
+.ctas { display: flex; justify-content: center; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+/* data-os is set only off the Mac, which the page is built for. */
+[data-for~='windows'], [data-for~='linux'], :root[data-os] [data-for='mac'] { display: none; }
+:root[data-os='windows'] [data-for~='windows'], :root[data-os='linux'] [data-for~='linux'] { display: inline-flex; }
+
+.demo { display: flow-root; position: relative; padding-top: clamp(56px, 7vw, 96px); background: var(--deep); color: #f6f1fb; }
+.demo-page { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.demo h2 { margin-bottom: 12px; }
+.demo-page > p { margin: 0 0 36px; color: #cfc5e2; font-size: 18px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+h2 {
+  margin: 0 0 32px;
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+
+/* ---------- Get Jexo ---------- */
+/* The mist is gone: the whole valley, and its front ridge is the footer's ground. */
+.get {
+  position: relative;
+  height: clamp(860px, 80vw, 1240px);
+  overflow: hidden;
+  padding-top: clamp(64px, 7vw, 112px);
+  background: light-dark(#6a53a4, #120c2e);
+  color: #fff;
+  text-align: center;
+}
+.get canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: max(74%, 62.5vw);
+  object-fit: cover;
+  object-position: 62% 100%;
+  mask-image: linear-gradient(transparent, #000 24%);
+}
+.get .page { position: relative; }
+.get h2 { margin: 0; font-size: clamp(52px, 7.5vw, 104px); letter-spacing: -0.04em; }
+.get p { margin: 14px 0 0; font-size: 20px; }
+.get .btn { gap: 14px; height: 64px; background: #fff; color: #21173f; font-weight: 600; text-align: left; line-height: 1.3; }
+.get .btn:hover { background: #f1ebf7; }
+.get small { display: block; color: #554a72; font-size: 14px; font-weight: 400; }
+
+/* ---------- Footer ---------- */
+footer { padding: 28px 0 36px; background: var(--deep); color: #cfc5e2; font-size: 15px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.foot-brand { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; }
+.foot-links { display: flex; align-items: center; gap: 20px; }
+.theme {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+.theme button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  font: 500 13px/1.3 var(--font);
+  cursor: pointer;
+}
+.theme button:hover { color: #fff; }
+.theme button[aria-pressed='true'] { background: rgb(255 255 255 / 0.16); color: #fff; }
+
+@media (max-width: 760px) {
+  .nav nav { display: none; }
+  .nav .btn { margin-left: auto; }
+  .demo-page { padding: 0 12px; }
+  .demo h2, .demo-page > p { padding: 0 8px; }
+  .get .btn { width: 100%; max-width: 340px; }
+  .foot { flex-direction: column; align-items: flex-start; }
+  .foot-links { flex-wrap: wrap; }
+}

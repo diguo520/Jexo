@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro'
+import { DMG, GITHUB, SETUP, TARBALL } from '../links'
+---
+
+<section class="get" id="platforms">
+  <canvas data-scene="valley" width="2400" height="1500" aria-hidden="true"></canvas>
+  <div class="page">
+    <h2>Get Jexo</h2>
+    <p>Free and open source. No account to make.</p>
+    <div class="ctas">
+      <a class="btn" href={DMG}><Logo name="apple" size={22} /><span>Download for macOS<small>15.2+ on Apple Silicon</small></span></a>
+      <a class="btn" href={SETUP}><Logo name="windows" size={20} /><span>Download for Windows<small>10 and 11, x64</small></span></a>
+      <a class="btn" href={TARBALL}><Logo name="linux" size={24} /><span>Download for Linux<small>Ubuntu 22.04+, x64</small></span></a>
+    </div>
+  </div>
+</section>

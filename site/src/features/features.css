@@ -1,0 +1,220 @@
+/* Jexo's selection: a white border with a round handle on each corner. */
+.frame, .frame-hover > i { pointer-events: none; }
+.frame { position: absolute; border: 2px solid #fff; box-shadow: 0 30px 70px -30px rgb(20 8 50 / 0.55); }
+.frame i, .frame-hover > i {
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(20 8 50 / 0.35);
+}
+.frame i:nth-of-type(odd), .frame-hover > i:nth-of-type(odd) { left: -8px; }
+.frame i:nth-of-type(even), .frame-hover > i:nth-of-type(even) { right: -8px; }
+.frame i:nth-of-type(-n + 2), .frame-hover > i:nth-of-type(-n + 2) { top: -8px; }
+.frame i:nth-of-type(n + 3), .frame-hover > i:nth-of-type(n + 3) { bottom: -8px; }
+.frame-hover { outline: 2px solid transparent; transition: outline-color 0.15s ease; }
+.frame-hover > i { opacity: 0; transition: opacity 0.15s ease; }
+@media (hover: hover) {
+  .frame-hover:hover { outline-color: #fff; }
+  .frame-hover:hover > i { opacity: 1; }
+}
+
+/* ---------- Scrolling capture ---------- */
+.scrolling { display: flow-root; background: var(--deep); color: #f6f1fb; }
+.scrolling-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: clamp(32px, 8vw, 130px);
+  padding-top: clamp(96px, 12vw, 180px);
+}
+/* The margin keeps the copy off the ridges when it stops sticking. */
+.scrolling-copy { position: sticky; top: 22vh; align-self: start; margin-bottom: 130px; }
+.scrolling h2 { margin: 0; font-size: clamp(38px, 5vw, 68px); }
+.scrolling p { max-width: 410px; margin: 22px 0 0; color: #cfc5e2; font-size: 19px; }
+.strip-size {
+  display: block;
+  margin-top: 32px;
+  color: #fff0c4;
+  font: 500 clamp(28px, 3.2vw, 44px) / 1 var(--display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.strip { position: relative; z-index: 1; aspect-ratio: 520 / 1760; }
+.strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.strip-mist { position: absolute; inset: 0; overflow: hidden; }
+.strip-mist canvas { filter: blur(8px); transform: scale(1.04); }
+.strip .frame { inset: 0 -10px auto; }
+/* The strip stands in front of the ridges, which are the next section's ground. */
+.ridges { display: block; width: 100%; height: clamp(120px, 16vw, 240px); margin: -90px 0 -1px; fill: light-dark(#d3c8dd, #241b45); }
+.ridges path:last-child { fill: var(--ground); }
+
+/* ---------- Features ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(64px, 8vw, 112px) clamp(20px, 3vw, 44px);
+  padding-top: clamp(72px, 8vw, 120px);
+  padding-bottom: clamp(80px, 10vw, 140px);
+}
+.feature:nth-child(1) { grid-column: 1 / 8; }
+.feature:nth-child(2) { grid-column: 8 / 13; margin-top: 120px; }
+.feature:nth-child(3) { grid-column: 1 / 6; }
+.feature:nth-child(4) { grid-column: 6 / 13; }
+.feature h3 { margin: 26px 0 0; font-size: clamp(26px, 2.6vw, 36px); }
+.feature > p { max-width: 46ch; margin: 10px 0 0; color: var(--ink-2); font-size: 18px; }
+/* The pictures are screenshots, so they keep their colors in the dark theme. */
+.picture { position: relative; height: clamp(420px, 38vw, 510px); color: #21173f; }
+.picture > div { position: absolute; inset: 0; overflow: hidden; }
+
+.measure { background: #8f78bd; cursor: crosshair; }
+.hut { position: absolute; inset: 12% 11%; border-radius: 18px; background: #fffdfb; }
+.hut > * { position: absolute; left: 50%; margin: 0; }
+.hut canvas { left: 0; width: 44%; height: 100%; border-radius: 18px 0 0 18px; object-fit: cover; object-position: 50% 80%; }
+.hut b { top: 11%; font: 600 clamp(22px, 2.4vw, 32px) / 1.1 var(--display); letter-spacing: -0.02em; }
+.hut p { top: 27%; color: #554a72; font-size: 16px; line-height: 1.35; }
+.hut-price { top: 50%; font: 600 clamp(23px, 2.5vw, 33px) / 1.1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.hut-button { right: 6%; bottom: 9%; display: grid; place-items: center; height: 52px; border-radius: 12px; background: #e8643c; color: #fff; font-weight: 600; }
+.measure svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ff3b30; pointer-events: none; }
+.measure path { stroke: #ff3b30; stroke-width: 2; }
+.measure text { fill: #fff; font-size: 15px; font-weight: 600; text-anchor: middle; }
+.measure-color {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 9px;
+  background: #21173f;
+  color: #fff;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.measure-color i { width: 18px; height: 18px; border-radius: 5px; background: var(--picked); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+
+.sign > canvas, .sign > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sign rect { fill: #2f7bff; opacity: 0.55; }
+.sign text { fill: #fff6e8; font: 600 25px var(--display); }
+.sign-text {
+  position: absolute;
+  inset: auto 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 14px;
+  background: #fffdfb;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sign-text p { margin: 0; }
+.sign-text span { display: block; }
+.sign-text button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #21173f; color: #fff; font: 600 15px var(--font); cursor: pointer; }
+.sign-text button:hover { background: #37285f; }
+
+.blur { background: #f2b79a; }
+.booking { position: absolute; inset: 11% 11% 0; padding: 26px clamp(16px, 2vw, 28px); border-radius: 16px 16px 0 0; background: #fffdfb; }
+.booking b, .plan b { display: block; font: 600 26px/1.1 var(--display); letter-spacing: -0.02em; }
+.booking b { margin-bottom: 18px; }
+.booking button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  border-top: 1px solid #e6dfeb;
+  background: none;
+  color: inherit;
+  font: 600 20px/30px var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.booking small { color: #6d6288; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.booking span { position: relative; justify-self: start; }
+.booking canvas { position: absolute; top: 0; left: -5px; width: calc(100% + 10px); height: 30px; opacity: 0; transition: opacity 0.2s ease; }
+.booking [aria-pressed='true'] canvas { opacity: 1; }
+
+.desk { background: #4b3a7f; }
+.plan { position: absolute; inset: 12% 0 0 7%; padding: 30px 34px; border-radius: 16px 0 0; background: #fffdfb; }
+.plan b { margin-bottom: 20px; }
+.plan p { margin: 0; padding: 13px 0; border-top: 1px solid #e6dfeb; font-size: 17px; white-space: nowrap; }
+.plan span { display: inline-block; width: 64px; color: #6d6288; font-weight: 500; }
+.pin {
+  position: absolute;
+  top: 26%;
+  right: 7%;
+  width: 52%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5), 0 26px 60px -14px rgb(20 8 50 / 0.65);
+  cursor: grab;
+  touch-action: none;
+}
+.pin:active { cursor: grabbing; }
+.pin img { width: 100%; pointer-events: none; }
+.pin-opacity {
+  position: absolute;
+  right: 7%;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: #21173f;
+  color: #fff;
+  font-size: 15px;
+}
+.pin-opacity input { width: 120px; accent-color: #fff0c4; }
+
+/* ---------- Backdrop ---------- */
+.post { padding: clamp(64px, 8vw, 112px) 0; background: light-dark(#f8a07a, #5c2f63); }
+.post-page { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
+.post h2 { margin: 0; font-size: clamp(38px, 5vw, 68px); }
+.post p { max-width: 34ch; margin: 20px 0 28px; font-size: 19px; }
+.ratios { display: inline-flex; padding: 4px; border-radius: 14px; background: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12)); }
+.ratios button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: inherit; font: 600 16px var(--font); cursor: pointer; }
+.ratios button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+.post-stage { display: grid; place-items: center; height: clamp(280px, 34vw, 500px); }
+.backdrop {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(170deg, #6a53a4, #c9739a 52%, #ffbf86);
+  transition: width 0.45s cubic-bezier(0.3, 0.9, 0.3, 1), height 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.backdrop img { border-radius: 12px; box-shadow: 0 30px 60px -18px rgb(30 8 60 / 0.7); }
+
+/* ---------- Values ---------- */
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 110px); padding-top: clamp(80px, 9vw, 140px); padding-bottom: clamp(80px, 9vw, 140px); }
+.values h2 { margin: 0; font-size: clamp(32px, 3.9vw, 54px); text-wrap: balance; }
+.values p { max-width: 44ch; margin: 18px 0 30px; color: var(--ink-2); font-size: 19px; }
+.values dl { margin: 0; }
+.values dl div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.values dl div:first-child { border-top: 2px solid var(--ink); color: var(--ink); font-weight: 600; }
+.values dd { margin: 0; text-align: right; }
+
+@media (max-width: 900px) {
+  .scrolling-page { grid-template-columns: 1fr; }
+  .scrolling-copy { position: static; margin-bottom: 0; }
+  .strip { width: min(420px, 88%); margin: 0 auto; }
+  .features > .feature { grid-column: span 6; margin-top: 0; }
+  .picture { height: 440px; }
+  .hut { inset: 12% 5%; }
+  .hut p { font-size: 14px; }
+  .measure-color { top: auto !important; bottom: 10px; left: 50% !important; transform: translateX(-50%); }
+  .plan { padding: 24px; }
+  .pin { width: 62%; }
+  .post-page, .values { grid-template-columns: 1fr; }
+  .post-stage { height: clamp(260px, 74vw, 520px); }
+}
+@media (max-width: 600px) {
+  .features > .feature { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .booking canvas, .frame-hover, .frame-hover > i { transition: none; }
+}

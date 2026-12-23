@@ -1,0 +1,157 @@
+---
+import '../features/features.css'
+import { skyline } from '../hero/noise'
+import { GITHUB } from '../links'
+
+const ridge = (seed: number, y: number) => {
+  const top = skyline(seed, y, 80, 0.006)
+  const points = Array.from({ length: 201 }, (_, i) => `L${i * 8} ${top(i * 8).toFixed(1)}`)
+  return `M0 240${points.join('')}L1600 240z`
+}
+// `box` is the width of the selection over the place's name.
+const SIGNS = [
+  { place: 'Ridge hut', away: '0.4 km', y: 96, right: true, box: 128 },
+  { place: 'Lake loop', away: '2.1 km', y: 172, right: false, box: 126 },
+  { place: 'Summit', away: '5.8 km', y: 248, right: true, box: 106 },
+]
+const BOOKING = [
+  { name: 'Hut', value: 'Ridge hut, 2 nights', hidden: false },
+  { name: 'Booking code', value: 'K7-4419-QX', hidden: true },
+  { name: 'Door code', value: '8830 then #', hidden: true },
+  { name: 'Paid with', value: 'Card ending 0142', hidden: true },
+]
+const RATIOS = [['1:1', 1], ['4:3', 4 / 3], ['16:9', 16 / 9]] as const
+---
+
+<section class="scrolling">
+  <div class="page scrolling-page">
+    <div class="scrolling-copy">
+      <h2>Scrolling capture</h2>
+      <p>Select the area and keep your hands off the mouse. Jexo scrolls and stitches the whole page into one image.</p>
+      <span class="strip-size" aria-hidden="true">1040 × 600 px</span>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <div class="strip-mist"><canvas data-scene="tall-mist" width="260" height="880"></canvas></div>
+      <canvas class="strip-clear" data-scene="tall" width="1040" height="3520"></canvas>
+      <div class="frame"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <svg class="ridges" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d={ridge(9, 120)} opacity="0.55" /><path d={ridge(19, 150)} /><path d={ridge(29, 196)} />
+  </svg>
+</section>
+
+<section class="page features">
+  <article class="feature">
+    <div class="picture frame-hover">
+      <div class="measure" data-background="#8F78BD" aria-hidden="true">
+        <div class="hut" data-color="#FFFDFB">
+          <canvas data-scene="valley" data-view="700 440 350" width="700" height="1050" data-color="#54408A"></canvas>
+          <b data-color="#21173F">Ridge hut</b>
+          <p data-color="#554A72">Two beds, a stove<br />and the lake</p>
+          <span class="hut-price" data-color="#21173F">$84 a night</span>
+          <span class="hut-button" data-color="#E8643C">Reserve</span>
+        </div>
+        <svg></svg>
+        <div class="measure-color"><i></i><span></span></div>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <h3>Measure and pick</h3>
+    <p>Hold 1 or 2 to measure between edges. Tab copies the color under the pointer.</p>
+  </article>
+
+  <article class="feature">
+    <div class="picture frame-hover">
+      <div class="sign">
+        <canvas data-scene="valley" data-view="100 507 373" width="900" height="900" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 440 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M208 60h26v420h-26z" fill="#3a2350" /><path d="M226 60h8v420h-8z" fill="#7a4a6b" /><path d="m204 60 17-16 17 16z" fill="#7a4a6b" />
+          {SIGNS.map(({ place, away, y, right, box }) => (
+            <g transform={`rotate(${right ? 1.6 : -1.6} 220 ${y})`}>
+              <path d={right ? `M70 ${y - 28}H356l30 28-30 28H70z` : `M370 ${y - 28}H84l-30 28 30 28h286z`} fill="#b9745f" />
+              <path d={right ? `M70 ${y + 18}h297l-11 10H70z` : `M73 ${y + 18}h297v10H84z`} fill="#8c4f55" />
+              <rect x="92" y={y - 17} width={box} height="33" rx="3" /><rect x="258" y={y - 17} width="90" height="33" rx="3" />
+              <text x="97" y={y + 8}>{place}</text><text x="343" y={y + 8} text-anchor="end">{away}</text>
+            </g>
+          ))}
+        </svg>
+        <div class="sign-text"><p>{SIGNS.map(({ place, away }) => <span>{`${place} ${away}`}</span>)}</p><button type="button">Copy text</button></div>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <h3>Copy text from pixels</h3>
+    <p>Select an error, a slide or a QR code and the text is on your clipboard. Recognition runs on your computer.</p>
+  </article>
+
+  <article class="feature">
+    <div class="picture frame-hover">
+      <div class="blur">
+        <div class="booking">
+          <b>Your booking</b>
+          {BOOKING.map(({ name, value, hidden }) => (
+            <button type="button" aria-pressed={String(hidden)} aria-label={`Blur ${name.toLowerCase()}`}><small>{name}</small><span>{value}<canvas></canvas></span></button>
+          ))}
+        </div>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <h3>Blur that holds</h3>
+    <p>Cells of random size, burned in on export. Nothing of the original stays in the file.</p>
+  </article>
+
+  <article class="feature">
+    <div class="picture frame-hover">
+      <div class="desk">
+        <div class="plan" aria-hidden="true">
+          <b>Weekend plan</b>
+          <p><span>Fri</span>Train at 17:40, bring the stove</p>
+          <p><span>Sat</span>Lake loop, lunch at the hut</p>
+          <p><span>Sun</span>Summit before the mist is back</p>
+          <p><span>Mon</span>Work, sadly</p>
+        </div>
+        <div class="pin"><img data-shot alt="The capture from the top of the page, pinned over a document" draggable="false" /></div>
+        <label class="pin-opacity">Opacity <input type="range" min="25" max="100" value="100" /></label>
+      </div>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <h3>Pin it above everything</h3>
+    <p>Keep a screenshot over every window while you work. Make it see-through, or let clicks pass.</p>
+  </article>
+</section>
+
+<section class="post">
+  <div class="page post-page">
+    <div>
+      <h2>Ready for&nbsp;a&nbsp;post</h2>
+      <p>A gradient backdrop at the aspect ratio you need, from square to 16:9.</p>
+      <div class="ratios" role="group" aria-label="Aspect ratio">
+        {RATIOS.map(([name, ratio]) => <button type="button" data-ratio={ratio} aria-pressed={String(name === '16:9')}>{name}</button>)}
+      </div>
+    </div>
+    <div class="post-stage"><div class="backdrop"><img data-shot alt="The capture from the top of the page on a gradient backdrop" /></div></div>
+  </div>
+</section>
+
+<section class="page values">
+  <div>
+    <h2>Nothing leaves your computer</h2>
+    <p>No account, no cloud, no telemetry. The one request Jexo makes is the daily update check.</p>
+    <dl><div><dt>api.github.com</dt><dd>Update check, daily</dd></div><div><dt>Everything else</dt><dd>No connections</dd></div></dl>
+  </div>
+  <div>
+    <h2>Open at the core</h2>
+    <p>Every feature is free, including the ones other tools sell. <a href={GITHUB}>Read the source</a></p>
+    <dl><div><dt>License</dt><dd>MIT</dd></div><div><dt>Written in</dt><dd>Rust</dd></div></dl>
+  </div>
+</section>
+
+<script>
+  import '../features/scenes'
+  import '../features/strip'
+  import '../features/measure'
+  import '../features/redact'
+  import '../features/text'
+  import '../features/pin'
+  import '../features/backdrop'
+</script>

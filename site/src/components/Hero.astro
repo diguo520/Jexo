@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro'
+import '../hero/hero.css'
+import { DMG, GITHUB, RELEASES, SETUP, TARBALL, VERSION } from '../links'
+---
+
+<header class="hero">
+  <canvas class="hero-mist" width="1000" height="625" aria-hidden="true"></canvas>
+  <canvas class="hero-clear" width="2400" height="1500" aria-hidden="true"></canvas>
+  <canvas class="hero-ink" aria-hidden="true"></canvas>
+
+  <div class="page nav">
+    <a class="brand" href="/"><img src="/icon.png" width="36" height="36" alt="" />Jexo</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a class="nav-gh" href={GITHUB}><Logo name="github" size={15} />GitHub<span class="stars" data-stars hidden></span></a>
+    </nav>
+    <a class="btn btn--small" data-for="mac" href={DMG}><Logo name="apple" size={14} />Download</a>
+    <a class="btn btn--small" data-for="windows" href={SETUP}><Logo name="windows" size={12} />Download</a>
+    <a class="btn btn--small" data-for="linux" href={TARBALL}><Logo name="linux" size={14} />Download</a>
+  </div>
+
+  <div class="page hero-page">
+    <div class="hero-pitch">
+      <h1>Screenshot, <br />mark&nbsp;it&nbsp;up, <br />paste.</h1>
+      <p class="lede">
+        Press <span data-for="mac"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>2</kbd></span><span data-for="windows linux"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>2</kbd></span>, drag, mark it up, then <kbd>Esc</kbd>. The image is on your clipboard. Try it right here.
+      </p>
+      <div class="ctas">
+        <a class="btn" data-for="mac" href={DMG}><Logo name="apple" />Download for macOS</a>
+        <a class="btn" data-for="windows" href={SETUP}><Logo name="windows" size={14} />Download for Windows</a>
+        <a class="btn" data-for="linux" href={TARBALL}><Logo name="linux" />Download for Linux</a>
+        <a class="btn btn--ghost" href={GITHUB}><Logo name="github" />Star on GitHub</a>
+      </div>
+      <p class="hero-fine">
+        <span>Free and open source, <a href={RELEASES}>{VERSION}</a></span>
+        <span data-for="mac">macOS 15.2+ on Apple Silicon</span><span data-for="windows">Windows 10 and 11</span><span data-for="linux">Ubuntu 22.04+ on x64</span>
+        <a href="#platforms">All downloads</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><output></output></div>
+  <div class="hero-bar" role="toolbar" aria-label="Markup">
+    <button type="button" data-tool="arrow" aria-pressed="true" aria-label="Arrow" title="Arrow (A)"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10" /></svg></button>
+    <button type="button" data-tool="rect" aria-pressed="false" aria-label="Rectangle" title="Rectangle (R)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" /></svg></button>
+    <button type="button" data-tool="counter" aria-pressed="false" aria-label="Counter" title="Counter (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10.5 9.5 12.5 8v8" /></svg></button>
+    <button type="button" data-undo aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /></svg></button>
+    <button type="button" class="hero-copy" data-copy title="Copy (Esc)"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>Copy</button>
+  </div>
+  <p class="hero-note" role="status"></p>
+</header>
+
+<script>
+  import '../hero/hero'
+</script>

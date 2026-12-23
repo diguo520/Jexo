@@ -1,0 +1,113 @@
+---
+import { Font } from 'astro:assets'
+import '../styles/site.css'
+import Features from './Features.astro'
+import Get from './Get.astro'
+import Hero from './Hero.astro'
+import Playground from '../demos/Playground'
+import { DMG, GITHUB, SETUP, TARBALL } from '../links'
+
+const TITLE = 'Jexo: free, open-source screenshot tool for Mac, Windows and Linux'
+const DESCRIPTION = 'Capture, mark up and paste in seconds. Scrolling capture, text recognition, blur, measuring and pinning. A free, open-source Shottr alternative for macOS, Windows and Linux.'
+const OG_IMAGE = new URL('/og.png', Astro.site).href
+const APP = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Jexo',
+  description: DESCRIPTION,
+  url: Astro.site!.href,
+  downloadUrl: [DMG, SETUP, TARBALL],
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'macOS 15.2 or later, Windows 10 or later, Ubuntu 22.04 or later',
+  license: 'https://opensource.org/licenses/MIT',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/icon.png" />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <title>{TITLE}</title>
+    <meta name="description" content={DESCRIPTION} />
+    <link rel="canonical" href={Astro.site!.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jexo" />
+    <meta property="og:url" content={Astro.site!.href} />
+    <meta property="og:title" content={TITLE} />
+    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A selection frame clearing the mist off a mountain, next to the line: Screenshot, mark it up, paste." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(APP)} />
+    <script is:inline>
+      try { const t = localStorage.getItem('jexo-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+      const platform = navigator.userAgentData?.platform ?? navigator.platform
+      if (/^Win/.test(platform)) document.documentElement.dataset.os = 'windows'
+      else if (/Linux/.test(platform) && !/Android/.test(navigator.userAgent)) document.documentElement.dataset.os = 'linux'
+    </script>
+  </head>
+  <body>
+    <Hero />
+
+    <main>
+      <section class="demo">
+        <div class="demo-page">
+          <h2>Then it opens in the editor</h2>
+          <p>Click the screenshot to take over, mark it up and copy it.</p>
+          <Playground client:only="react" autoplay />
+        </div>
+      </section>
+      <div id="features"><Features /></div>
+      <Get />
+    </main>
+
+    <footer>
+      <div class="page foot">
+        <span class="foot-brand"><img src="/icon.png" width="20" height="20" alt="" /> Jexo</span>
+        <span class="foot-links">
+          <span>MIT · <a href={GITHUB}>GitHub</a> · <a href={`${GITHUB}/blob/main/CHANGELOG.md`}>Changelog</a></span>
+          <span class="theme" role="group" aria-label="Theme">
+            <button type="button" data-set="auto">Auto</button>
+            <button type="button" data-set="light">Light</button>
+            <button type="button" data-set="dark">Dark</button>
+          </span>
+        </span>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement
+      const buttons = document.querySelectorAll<HTMLButtonElement>('.theme button')
+      const show = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === (root.dataset.theme ?? 'auto'))))
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const t = b.dataset.set!
+          if (t === 'auto') delete root.dataset.theme
+          else root.dataset.theme = t
+          try { t === 'auto' ? localStorage.removeItem('jexo-theme') : localStorage.setItem('jexo-theme', t) } catch {}
+          show()
+        }),
+      )
+      show()
+
+      const api = 'https://api.github.com/repos/diguo520/Jexo'
+      fetch(api)
+        .then((r) => r.json())
+        .then(({ stargazers_count: n }: { stargazers_count?: number }) => {
+          if (typeof n !== 'number') return
+          const text = n < 1000 ? String(n) : `${(n / 1000).toFixed(n < 10000 ? 1 : 0).replace(/\.0$/, '')}k`
+          document.querySelectorAll<HTMLElement>('[data-stars]').forEach((s) => {
+            s.textContent = text
+            s.hidden = false
+          })
+        })
+        .catch(() => {})
+    </script>
+  </body>
+</html>
