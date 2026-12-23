@@ -29,18 +29,18 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/editor-dark.png">
-    <img src="docs/assets/editor.png" width="800" alt="The Jexo editor with an arrow, a rectangle, and numbered counters on a screenshot">
+    <img src="docs/assets/editor.png" width="800" alt="The Jexo editor: a toolbar over a screenshot with an orange arrow, a blurred redaction, and a numbered counter">
   </picture>
 </p>
 
-Jexo captures an area, a window, a screen, or a page that scrolls, and opens it in an editor for arrows, text, blur, and measurements. Press ⇧⌘2 (Ctrl+Shift+2 on Windows and Linux), drag, then press Esc, and the image is on the clipboard.
+Jexo captures an area, a window, or a page that scrolls, and a toolbar with arrows, text, blur, counters, and measurements appears right under the selection — mark it up and copy it without opening a separate editor. It also translates the selected region in place and records it with system and microphone audio. Press Ctrl+Shift+2 (⇧⌘2 on macOS), drag, then press Esc, and the image is on the clipboard.
 
 > [!NOTE]
 > Please [open an issue](https://github.com/diguo520/Jexo/issues) when something breaks.
 
-## Jexo and Shottr
+## Credits
 
-Jexo is an open-source alternative to [Shottr](https://shottr.cc/), and most of its ideas come from there. Shottr has years of polish that Jexo doesn't have yet. If you want the most polished screenshot tool for the Mac, you should probably use Shottr instead, and [buy a license](https://shottr.cc/) to support its author.
+Jexo is an independent, open-source fork; its capture and editing ideas trace back to [Shottr](https://shottr.cc/) and the Shotori project. Shottr remains the more polished Mac-specific tool — [buy a license](https://shottr.cc/) if that is what you want.
 
 ## Install
 
@@ -84,9 +84,11 @@ On macOS, the welcome window and Settings → Hotkeys can move Capture Screen an
 
 ## What it does
 
-- **Capture.** An area, a screen, a window, a delayed shot, or a scrolling page. The area selection can freeze the screen, and window captures can sit on your wallpaper or on transparency.
+- **Capture.** An area, a window, a delayed shot, or a scrolling page. Dragging an area detects the window under the cursor on its own. The selection can freeze the screen, and window captures can sit on your wallpaper or on transparency.
 - **Edit.** Arrows, text, shapes, pen, highlighter, counters, blur, spotlight, and magnifier. Crop to the pixel, trim to the content, and add a backdrop.
 - **Measure.** Hold `1` or `2` to measure the distance between edges. Tab copies the color under the cursor.
+- **Translate.** Translate the selected region in place, drawn over the original in the source layout. Works with DeepL or any OpenAI-compatible vision endpoint; add your key in Settings.
+- **Record.** Record the selection with system sound and microphone mixed together. Set the format, resolution, duration, and audio devices in Settings. Recording needs `ffmpeg` on the `PATH`.
 - **Recognize.** Copy the text or QR code from any area. Recognition runs on your computer.
 - **Pin.** Float a screenshot above every window. A pin can be see-through and click-through.
 - **Automate.** `jexo --capture area --then copy,save` runs a capture from a script, Shortcuts, or a launcher.
@@ -95,7 +97,7 @@ The [user guide](docs/user/README.md) covers every hotkey and setting.
 
 ## Privacy
 
-Jexo has no account, no cloud, and no telemetry. Its only network request is the daily update check against GitHub.
+Jexo has no account, no telemetry, and no cloud of its own. It talks to GitHub only to check for updates, and sends an image to a translation provider only when you use Translate with a key you configured. Everything else — capture, editing, recognition — runs on your computer.
 
 ## Build from source
 

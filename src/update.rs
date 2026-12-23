@@ -161,7 +161,12 @@ fn latest() -> Result<Option<Release>, String> {
         browser_download_url: String,
         size: u64,
     }
-    let body = run(&mut fetch(LATEST, None, 30, Some("application/vnd.github+json")))?;
+    let body = match run(&mut fetch(LATEST, None, 30, Some("application/vnd.github+json"))) {
+        Ok(body) => body,
+        // A repo with no published release answers 404; that is "up to date", not an error.
+        Err(err) if err.contains("404") => return Ok(None),
+        Err(err) => return Err(err),
+    };
     let release: Published = serde_json::from_slice(&body).map_err(|e| e.to_string())?;
     let version = release.tag_name.trim_start_matches('v').to_string();
     if !newer(&version, env!("CARGO_PKG_VERSION")) {
