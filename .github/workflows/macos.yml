@@ -1,0 +1,36 @@
+# Builds the macOS DMG on demand and attaches it to a release. Useful when the
+# three-platform release run could not get a macOS runner, without rebuilding
+# the other platforms or bumping the version.
+name: macOS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach Jexo.dmg to (blank = v<Cargo version>)
+        required: false
+
+env:
+  RUSTUP_TOOLCHAIN: 1.99.0
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - uses: Swatinem/rust-cache@v2
+      - name: Build unsigned DMG
+        env:
+          JEXO_SIGN: "0"
+        run: sh scripts/release.sh
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          TAG="${INPUT_TAG:-v$VERSION}"
+          gh release upload "$TAG" dist/Jexo.dmg --repo "$GITHUB_REPOSITORY" --clobber
