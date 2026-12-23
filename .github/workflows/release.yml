@@ -45,12 +45,17 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - uses: Swatinem/rust-cache@v2
-      - name: Import the Developer ID identity and the App Store Connect key
+      - name: Prepare macOS signing (or build unsigned)
         env:
           CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
           CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
+          if [ -z "${CERTIFICATE_P12:-}" ]; then
+            echo "JEXO_SIGN=0" >> "$GITHUB_ENV"
+            echo "No macOS signing secrets; building an unsigned DMG."
+            exit 0
+          fi
           KEYCHAIN=$RUNNER_TEMP/jexo.keychain-db
           PASSWORD=$(uuidgen)
           security create-keychain -p "$PASSWORD" "$KEYCHAIN"
@@ -63,6 +68,7 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN" "$HOME/Library/Keychains/login.keychain-db"
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc.p8"
           echo "ASC_KEY_PATH=$RUNNER_TEMP/asc.p8" >> "$GITHUB_ENV"
+          echo "JEXO_SIGN=1" >> "$GITHUB_ENV"
       - run: scripts/release.sh
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
